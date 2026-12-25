@@ -141,8 +141,8 @@ Sigma=std(AllTrim);
 errorbar(nVehicle,MeanUtil,Sigma,'r','LineWidth',2)
 hold on
 Finale=stem(nVehicle,MeanUtil,'ks','LineWidth',2,'MarkerSize',10);
-title('Mean Time-Frequency Resource Utilization','FontSize',25,'FontName','Arial','FontWeight','bold')
-xlabel('Vehicle Density (Vehicles per Km)','FontSize',23,'FontName','Arial','FontWeight','bold')
+title('Mean Trim Loss','FontSize',25,'FontName','Arial','FontWeight','bold')
+xlabel('Number of Vehicles','FontSize',23,'FontName','Arial','FontWeight','bold')
 ylabel('Trim Loss','FontSize',23,'FontName','Arial','FontWeight','bold')
 set(gca,'XTick',nVehicle)
 set(gca, 'XScale', 'log', 'LineWidth', 1.3)

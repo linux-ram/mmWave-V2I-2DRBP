@@ -1,9 +1,9 @@
-# Dependency lock for reproducible runs.
-# No third-party MATLAB toolboxes and no package manager.
-# Runtime: base MATLAB, any release (File Exchange compatibility claim).
-# Native packing binary: 2DRBP.exe (Windows). C++ sources are not in this repo.
+# Runtime requirements and simulation constants.
+# Runtime: base MATLAB. No third-party toolboxes are needed.
+# Packer: 2DRBP.exe (32-bit Windows) on Windows. On Linux or macOS, build
+# 2DRBP from the sources in packer/ (see README.md).
 #
-# Locked link-layer grid (from vehicleBinPackSimulation.m):
+# Link-layer grid and simulation settings (from vehicleBinPackSimulation.m):
 DeltaT=0.16e-6
 DeltaB=25e3
 Ttot=1
