@@ -1,21 +1,28 @@
 # mmWave-V2I-2DRBP
 
-MATLAB simulator for resource allocation in a millimeter-wave vehicle-to-infrastructure (V2I) network. Vehicles move along street routes. At each step, the vehicles with a line-of-sight link to the base station each get a resource block request, and the requests are packed into a two-dimensional time-frequency grid with a Guillotine rectangle packer. The result is the trim loss, the share of the grid left unused.
+MATLAB code that allocates resources in a millimeter-wave vehicle-to-infrastructure (V2I) network. Vehicles move along street routes around a base station. At each step, every vehicle with a line-of-sight link to the base station requests a resource block, a rectangle in time and frequency. The requests are packed into the base station's resource grid, 1 s by 1 GHz, with a Guillotine rectangle packer (2D rectangle bin packing, 2DRBP). The result is the trim loss, the share of the grid left unused.
+
+This is the code for my FTC 2018 paper, "A Resource Allocation Scheme for Multi-User MmWave Vehicle-to-Infrastructure Communication."
 
 For Linux or macOS without MATLAB, use the Python version: [mmwave-v2i-sim](https://github.com/linux-ram/mmwave-v2i-sim).
 
-![Example packing of resource blocks](example-pack.png)
+![Animation of 10 vehicles moving on a street map. Vehicles with line of sight to the base station are filled circles joined to it by a line, and blocked vehicles are open circles. Below, the resource blocks requested by the line-of-sight vehicles are packed into a grid of 1 s by 1 GHz, and each packed block is labeled with its vehicle number.](mmwave2drbp_demo.gif)
 
-## Requirements
+Figure 1: Ten vehicles over 119 steps, from the first trial of the simulation. On the map, a filled circle and a line to the base station mark a vehicle with line of sight, and an open circle marks a blocked vehicle. Below, the resource blocks requested by the line-of-sight vehicles are packed into the grid. Each packed block has the color and number of the vehicle that requested it. At each step, 5 to 7 vehicles have line of sight, and 1 to 6 of their requests fit in the grid.
 
-- MATLAB. No toolboxes are needed.
-- The packer. On Windows, `2DRBP.exe` is included. On Linux or macOS, build it from the sources in `packer/`:
+![Plot of mean trim loss against the number of vehicles, on a log scale. The mean falls from 0.743 with 1 vehicle to 0.718 with 2, 0.523 with 5, 0.450 with 10, and 0.261 with 50.](trim_loss.png)
+
+Figure 2: Mean trim loss over 5 trials for 1, 2, 5, 10, and 50 vehicles. Open circles are single trials, and the bars show one standard deviation. With more vehicles, more requests compete for the grid, more of it gets filled, and the trim loss falls from 0.743 to 0.261.
+
+## Run it
+
+You need MATLAB. No toolboxes are needed.
+
+You also need the packer. On Windows, `2DRBP.exe` is included. On Linux or macOS, build it from the sources in `packer/`:
 
 ```sh
 g++ -std=c++11 -O2 packer/2DRBP.cpp packer/GuillotineBinPack.cpp packer/Rect.cpp -o 2DRBP
 ```
-
-## Running
 
 From the repository folder in MATLAB:
 
@@ -23,7 +30,7 @@ From the repository folder in MATLAB:
 vehicleBinPackSimulation
 ```
 
-The script runs 5 trials each for 1, 2, 5, 10 and 50 vehicles. It shows the map with the vehicles and beams, the packing at each step, and ends with a plot of mean trim loss against the number of vehicles. It saves the per-trial means to `plotVar.mat`.
+The script runs 5 trials each for 1, 2, 5, 10 and 50 vehicles. It shows the map with the vehicles and their links, the packing at each step, and ends with a plot of mean trim loss against the number of vehicles. It saves the per-trial means to `plotVar.mat`.
 
 `animationMmWaveV2I` animates 5 vehicles and their beams.
 
@@ -37,14 +44,14 @@ The packer prints one line per rectangle with its position and size (`x y w h`),
 
 ## Results
 
-Mean trim loss over 5 trials, from `plotVar.mat`:
+Mean trim loss over 5 trials, from the run shown in Figure 2:
 
 ```text
 vehicles    1      2      5      10     50
-trim loss   0.746  0.720  0.521  0.460  0.265
+trim loss   0.743  0.718  0.523  0.450  0.261
 ```
 
-With more vehicles, less of the grid is wasted. Values change slightly between runs because the simulation is random.
+Values change slightly between runs because the requests are random.
 
 ## Files
 
