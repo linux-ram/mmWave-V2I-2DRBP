@@ -67,7 +67,7 @@ Values change slightly between runs because the requests are random.
 - `packer/`: source of the packer for Linux and macOS
 - `tests/test_generate_rsb.m`: MATLAB tests (`runtests('tests')`)
 
-The routes follow a grid street layout similar to Manhattan, because no 3D city model was used.
+The routes follow a grid street layout similar to Manhattan.
 
 ## Citation
 
